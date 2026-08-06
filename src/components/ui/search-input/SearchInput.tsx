@@ -1,4 +1,5 @@
-import { Search, X } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Search01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { memo, type ChangeEvent, type KeyboardEvent } from "preact/compat";
 import { useCallback } from "preact/hooks";
 
@@ -38,7 +39,7 @@ const SearchInput = memo(function SearchInput({
   return (
     <div className="filter-group">
       <div className={`search-input ${className}`}>
-        <Search className="search-input__icon" aria-hidden="true" />
+        <HugeiconsIcon icon={Search01Icon} size={18} className="search-input__icon" aria-hidden="true" />
         <input
           type="text"
           className="search-input__field"
@@ -55,7 +56,7 @@ const SearchInput = memo(function SearchInput({
             onClick={handleClear}
             aria-label="Limpiar búsqueda"
           >
-            <X className="search-input__clear-icon" aria-hidden="true" />
+            <HugeiconsIcon icon={Cancel01Icon} size={16} className="search-input__clear-icon" aria-hidden="true" />
           </button>
         )}
       </div>

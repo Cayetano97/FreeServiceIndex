@@ -8,7 +8,12 @@ export default defineConfig({
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['Cloud+Lighting.png'],
+      includeAssets: [
+        'favicon-32x32.png',
+        'favicon-192x192.png',
+        'favicon-512x512.png',
+        'apple-touch-icon.png',
+      ],
       manifest: {
         name: 'FreeServiceIndex',
         short_name: 'FSI',
@@ -17,8 +22,13 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: 'Cloud+Lighting.png',
+            src: 'favicon-192x192.png',
             sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: 'favicon-512x512.png',
+            sizes: '512x512',
             type: 'image/png',
           },
         ],

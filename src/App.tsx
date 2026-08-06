@@ -8,12 +8,16 @@ import ServiceGrid from "./components/ServiceGrid";
 import ErrorBoundary from "./components/ErrorBoundary";
 import servicesData from "./db/services.json";
 import { useUrlParam } from "@/lib/utils";
+import { pick, LanguageProvider, useLang } from "@/lib/i18n";
+import { ALL_CATEGORY } from "@/lib/types";
+import type { Service } from "@/lib/types";
 
 const Home = memo(() => {
+  const { lang, t } = useLang();
   const [searchQuery, setSearchQuery] = useUrlParam("search", "");
   const [selectedCategory, setSelectedCategory] = useUrlParam(
     "category",
-    "Todos",
+    ALL_CATEGORY,
   );
   const [selectedPlatform, setSelectedPlatform] = useUrlParam(
     "platform",
@@ -28,42 +32,61 @@ const Home = memo(() => {
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, []);
 
-  const categories = useMemo(() => {
-    return servicesData.categories;
-  }, []);
+  const effectiveCategory = useMemo(() => {
+    if (selectedCategory === ALL_CATEGORY) return ALL_CATEGORY;
+    return servicesData.categories.some((c) => c.key === selectedCategory)
+      ? selectedCategory
+      : ALL_CATEGORY;
+  }, [selectedCategory]);
 
-  const filteredServices = useMemo(() => {
-    const bySearch = searchQuery.trim()
-      ? servicesData.services.filter(
-          (service) =>
-            service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            service.description
-              .toLowerCase()
-              .includes(searchQuery.toLowerCase()) ||
-            service.category.toLowerCase().includes(searchQuery.toLowerCase()),
-        )
+  const filteredServices = useMemo<Service[]>(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const bySearch: Service[] = query
+      ? servicesData.services.filter((service) => {
+          const title = service.title.toLowerCase();
+          const description = pick(service.description, lang).toLowerCase();
+          const category = servicesData.categories.find(
+            (c) => c.key === service.category,
+          );
+          const categoryName = pick(category?.name, lang).toLowerCase();
+          return (
+            title.includes(query) ||
+            description.includes(query) ||
+            categoryName.includes(query)
+          );
+        })
       : servicesData.services;
-    const byCategory =
-      selectedCategory === "Todos"
+
+    const byCategory: Service[] =
+      effectiveCategory === ALL_CATEGORY
         ? bySearch
-        : bySearch.filter((service) => service.category === selectedCategory);
-    const byPlatform =
+        : bySearch.filter((s) => s.category === effectiveCategory);
+
+    const byPlatform: Service[] =
       selectedPlatform === "Universal"
         ? byCategory
-        : byCategory.filter((service) => service.platform === selectedPlatform);
+        : byCategory.filter((s) => s.platform === selectedPlatform);
+
     return byPlatform.sort((a, b) => a.title.localeCompare(b.title));
-  }, [selectedCategory, selectedPlatform, searchQuery]);
+  }, [effectiveCategory, selectedPlatform, searchQuery, lang]);
+
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory(ALL_CATEGORY);
+    setSelectedPlatform("Universal");
+  };
 
   return (
     <>
       <a href="#main-content" className="skip-link">
-        Saltar al contenido
+        {t("skipLink")}
       </a>
       <div className="stack stack--lg">
         <div className="stack stack--md">
           <CategoryScroll
-            categories={categories}
-            selectedCategory={selectedCategory}
+            categories={servicesData.categories}
+            selectedCategory={effectiveCategory}
             onSelectCategory={setSelectedCategory}
           />
           <PlatformScroll
@@ -74,12 +97,13 @@ const Home = memo(() => {
           <SearchInput
             value={searchQuery}
             onChange={setSearchQuery}
-            placeholder="Buscar servicios..."
+            placeholder={t("search.placeholder")}
           />
         </div>
         <ServiceGrid
           services={filteredServices}
           totalFiltered={filteredServices.length}
+          onReset={resetFilters}
         />
       </div>
     </>
@@ -87,14 +111,16 @@ const Home = memo(() => {
 });
 
 const App = () => (
-  <ErrorBoundary>
-    <div className="app-shell">
-      <Header />
-      <main id="main-content" className="container main">
-        <Home />
-      </main>
-    </div>
-  </ErrorBoundary>
+  <LanguageProvider>
+    <ErrorBoundary>
+      <div className="app-shell">
+        <Header />
+        <main id="main-content" className="container main">
+          <Home />
+        </main>
+      </div>
+    </ErrorBoundary>
+  </LanguageProvider>
 );
 
 export default App;

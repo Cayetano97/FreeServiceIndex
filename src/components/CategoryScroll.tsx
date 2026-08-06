@@ -1,43 +1,54 @@
+import { useLang, pick } from "@/lib/i18n";
+import { ALL_CATEGORY } from "@/lib/types";
+import type { Category } from "@/lib/types";
+
 interface CategoryScrollProps {
-  categories: string[];
+  categories: Category[];
   selectedCategory: string;
   onSelectCategory: (category: string) => void;
 }
 
 const CategoryButton = ({
-  category,
+  label,
   isSelected,
   onClick,
 }: {
-  category: string;
+  label: string;
   isSelected: boolean;
   onClick: () => void;
 }) => (
-  <button onClick={onClick} className={`chip ${isSelected ? "is-active" : ""}`}>
-    {category}
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={isSelected}
+    className={`chip ${isSelected ? "is-active" : ""}`}
+  >
+    {label}
   </button>
 );
 
 const CategoryScroll = ({
   categories,
-  selectedCategory = "Todos",
+  selectedCategory,
   onSelectCategory,
 }: CategoryScrollProps) => {
+  const { lang, t } = useLang();
+
   return (
     <div className="filter-group">
-      <div className="filter-title">Categorías</div>
-      <div className="filter-chips" aria-label="Categorías">
+      <div className="filter-title">{t("filter.categories")}</div>
+      <div className="filter-chips" aria-label={t("filter.categories")}>
         <CategoryButton
-          category="Todos"
-          isSelected={selectedCategory === "Todos"}
-          onClick={() => onSelectCategory("Todos")}
+          label={t("filter.all")}
+          isSelected={selectedCategory === ALL_CATEGORY}
+          onClick={() => onSelectCategory(ALL_CATEGORY)}
         />
         {categories.map((category) => (
           <CategoryButton
-            key={category}
-            category={category}
-            isSelected={selectedCategory === category}
-            onClick={() => onSelectCategory(category)}
+            key={category.key}
+            label={pick(category.name, lang)}
+            isSelected={selectedCategory === category.key}
+            onClick={() => onSelectCategory(category.key)}
           />
         ))}
       </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "preact/compat";
+import { useLang } from "@/lib/i18n";
 
 interface PlatformScrollProps {
   platforms: string[];
@@ -17,7 +18,12 @@ const PlatformButton = ({
   isSelected,
   onClick,
 }: PlatformButtonProps) => (
-  <button onClick={onClick} className={`chip ${isSelected ? "is-active" : ""}`}>
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={isSelected}
+    className={`chip ${isSelected ? "is-active" : ""}`}
+  >
     {platform}
   </button>
 );
@@ -27,10 +33,11 @@ const PlatformScroll = ({
   selectedPlatform = "Universal",
   onSelectPlatform,
 }: PlatformScrollProps) => {
+  const { t } = useLang();
   return (
     <div className="filter-group">
-      <div className="filter-title">Plataformas</div>
-      <div className="filter-chips" aria-label="Plataformas">
+      <div className="filter-title">{t("filter.platforms")}</div>
+      <div className="filter-chips" aria-label={t("filter.platforms")}>
         <PlatformButton
           platform="Universal"
           isSelected={selectedPlatform === "Universal"}

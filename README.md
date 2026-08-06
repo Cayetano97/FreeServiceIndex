@@ -6,16 +6,6 @@
 
 **Free Service Index** is a directory gathering the best free services, tools, and applications to enjoy the internet.
 
-## Tech Stack
-
-| Technology           | Purpose                                |
-| :------------------- | :------------------------------------- |
-| **Preact**           | Core UI library |
-| **Vite**             | Build tool and development environment   |
-| **TypeScript**       | Type safety                              |
-| **Lucide React**     | Minimalist iconography                   |
-| **Lightning CSS**    | CSS transformation and minification      |
-| **vite-plugin-pwa**  | Progressive Web App support              |
 
 ## Getting Started
 
@@ -24,33 +14,30 @@
 - [Node.js](https://nodejs.org/) (version 20 or higher)
 - npm or yarn
 
-### Installation
+## Service Icons
 
-1. Clone the repository:
+Icons are committed to the repository and served locally — no requests are made to third-party hosts at runtime.
 
-   ```bash
-   git clone https://github.com/Cayetano97/FreeServiceIndex.git
-   ```
+### Specifications
 
-2. Navigate to the project directory:
+| Property        | Specification                                             |
+| :-------------- | :-------------------------------------------------------- |
+| Format          | WebP (`*.webp`)                                           |
+| Max dimension   | 64 × 64 px (fit inside, no upscaling)                     |
+| Max file size   | ≈ 4 KB (guide; keep under ~10 KB)                         |
+| Location        | `public/icons/<serviceId>.webp`                           |
+| Reference       | `icon` field in `src/db/services.json`                    |
+| Transparency    | Preserved (icons render on the dark card background)      |
 
-   ```bash
-   cd FreeServiceIndex
-   ```
+- The `serviceId` is the numeric `id` of the service in `services.json` (e.g. `/icons/12.webp`)
 
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
 ## How to Contribute
 
 Contributions are welcome! If you know of any missing service or want to improve the application, feel free to open a pull request.
+
+When adding a service:
+
+1. Add the entry to `src/db/services.json` with its original-language `title` and a bilingual `description`.
+2. Add its icon to `public/icons/<serviceId>.webp` per the specifications above.
 
 As always developed with ❤️
