@@ -1,0 +1,246 @@
+{
+  "categories": [
+    "Addons Kodi",
+    "Lectura",
+    "Música",
+    "Streaming",
+    "Herramientas",
+    "Juegos"
+  ],
+  "services": [
+    {
+      "id": 1,
+      "title": "xManager",
+      "description": "Parchea Spotify para obtener la experiencia Premium.",
+      "category": "Música",
+      "downloadLink": "https://www.xmanagerapp.com/",
+      "icon": "https://static.wixstatic.com/media/01dd63_390e7a690a1b4699b05a6978fa3f69a8~mv2.gif",
+      "platform": "Android"
+    },
+    {
+      "id": 2,
+      "title": "ReVanced",
+      "description": "Parchea YouTube para no ver anuncios.",
+      "category": "Streaming",
+      "downloadLink": "https://revanced.app/",
+      "icon": "https://avatars.githubusercontent.com/u/101597779?s=200&v=4",
+      "platform": "Android"
+    },
+    {
+      "id": 3,
+      "title": "NewPipe",
+      "description": "Cliente de YouTube sin anuncios, reproduce en segundo plano y permite descargar videos.",
+      "category": "Música",
+      "downloadLink": "https://newpipe.net/",
+      "icon": "https://github.com/TeamNewPipe/NewPipe/raw/dev/assets/new_pipe_icon_5.png",
+      "platform": "Android"
+    },
+    {
+      "id": 4,
+      "title": "SpotX",
+      "description": "Descarga una versión parcheada de Spotify",
+      "category": "Música",
+      "downloadLink": "https://github.com/SpotX-Official/SpotX",
+      "icon": "https://avatars.githubusercontent.com/u/146193339?s=48&v=4",
+      "platform": "PC"
+    },
+    {
+      "id": 5,
+      "title": "Stremio",
+      "description": "Plataforma para ver peliculas y series.",
+      "category": "Streaming",
+      "downloadLink": "https://www.stremio.com/",
+      "icon": "https://www.stremio.com/assets/stremio-logo-small-DmKKoSIJ.png",
+      "platform": "Universal"
+    },
+    {
+      "id": 6,
+      "title": "Magellan",
+      "description": "Acceso a canales de TV en vivo en todo el mundo.",
+      "category": "Addons Kodi",
+      "downloadLink": "https://mundokodi.com/addon-magellan-en-kodi/",
+      "icon": "https://archive.org/download/magellan-kodi-addon/Magellan%20Kodi%20Addon.jpg",
+      "platform": "Universal"
+    },
+    {
+      "id": 7,
+      "title": "SmartTube",
+      "description": "Cliente de YouTube para SmartTV [Android/Google TV] sin anuncios. [.apk]",
+      "category": "Streaming",
+      "downloadLink": "https://smarttubeapp.github.io/",
+      "icon": "https://github.com/yuliskov/SmartTube/raw/master/smarttubetv/src/ststable/res/mipmap-nodpi/app_icon.png",
+      "platform": "Android"
+    },
+    {
+      "id": 9,
+      "title": "Microsoft Activation Scripts (MAS)",
+      "description": "Activa Windows Y Office gratis",
+      "category": "Herramientas",
+      "downloadLink": "https://massgrave.dev/",
+      "icon": "https://massgrave.dev/img/logo.png",
+      "platform": "Universal"
+    },
+    {
+      "id": 10,
+      "title": "Biblioteca Secreta",
+      "description": "Bot de Telegram que te permite descargar libros.",
+      "category": "Lectura",
+      "downloadLink": "http://bibliotecasecreta.nl/",
+      "icon": "https://i.imgur.com/vraoIL6.jpeg",
+      "platform": "Universal"
+    },
+    {
+      "id": 11,
+      "title": "Discografias completas",
+      "description": "Descarga discografías completas de artistas en 320kbps",
+      "category": "Música",
+      "downloadLink": "https://www.discografiascompletas.org/",
+      "icon": "https://www.discografiascompletas.org/wp-content/uploads/2020/04/logodiscog-3.png",
+      "platform": "Universal"
+    },
+    {
+      "id": 12,
+      "title": "YouTube Music Desktop App",
+      "description": "Aplicación de escritorio para YouTube Music con bloqueo de anuncios.",
+      "category": "Música",
+      "downloadLink": "https://github.com/th-ch/youtube-music/releases",
+      "icon": "https://avatars.githubusercontent.com/u/232770603?s=48&v=4",
+      "platform": "PC"
+    },
+    {
+      "id": 13,
+      "title": "SpotX-Bash",
+      "description": "Descarga una versión parcheada de Spotify",
+      "category": "Música",
+      "downloadLink": "https://github.com/SpotX-Official/SpotX-Bash",
+      "icon": "https://avatars.githubusercontent.com/u/146193339?s=48&v=4",
+      "platform": "Mac"
+    },
+    {
+      "id": 14,
+      "title": "Openlib",
+      "description": "Aplicación para descargar libros desde Anna’s Archive",
+      "category": "Lectura",
+      "downloadLink": "https://github.com/dstark5/Openlib/releases",
+      "icon": "https://raw.githubusercontent.com/dstark5/Openlib/main/assets/icons/appIcon.png",
+      "platform": "Android"
+    },
+    {
+      "id": 15,
+      "title": "Disk Prices",
+      "description": "Compara precios de discos duros y unidades SSD",
+      "category": "Herramientas",
+      "downloadLink": "https://diskprices.com/?locale=es",
+      "icon": "https://diskprices.com/static/favicon-32x32.png",
+      "platform": "Universal"
+    },
+    {
+      "id": 16,
+      "title": "LibGen Sci-Hub Rebellibrarian Bot",
+      "description": "Descarga libros/artículos científicos",
+      "category": "Herramientas",
+      "downloadLink": "https://t.me/libgen_scihub_rebellibrarian_bot",
+      "icon": "https://icons.iconarchive.com/icons/academicons-team/academicons/128/sci-hub-icon.png",
+      "platform": "Universal"
+    },
+    {
+      "id": 17,
+      "title": "nswtl",
+      "description": "Lista de bots de telegram para descargar juegos de cualquier plataforma",
+      "category": "Juegos",
+      "downloadLink": "https://nswtl.info/",
+      "icon": "https://nswtl.info/favicon.ico",
+      "platform": "Universal"
+    },
+    {
+      "id": 18,
+      "title": "Cobalt",
+      "description": "Descarga video/audio de cualquier web",
+      "category": "Herramientas",
+      "downloadLink": "https://cobalt.tools/",
+      "icon": "https://cobalt.tools/favicon.png",
+      "platform": "Universal"
+    },
+    {
+      "id": 19,
+      "title": "Librolandia",
+      "description": "Descarga libros y revistas gratis",
+      "category": "Lectura",
+      "downloadLink": "https://ww2.librolandia.net/",
+      "icon": "https://s.w.org/images/core/emoji/14.0.0/svg/1f4da.svg",
+      "platform": "Universal"
+    },
+    {
+      "id": 20,
+      "title": "eXoWin9x",
+      "description": "Pack de juegos de Windows 95/98 emulados y preconfigurados",
+      "category": "Juegos",
+      "downloadLink": "https://www.retro-exo.com/win9x_M.html",
+      "icon": "https://www.retro-exo.com/favicon.ico",
+      "platform": "PC"
+    },
+    {
+      "id": 21,
+      "title": "VidBee",
+      "description": "Descarga videos de cualquier sitio web",
+      "category": "Herramientas",
+      "downloadLink": "https://vidbee.org/",
+      "icon": "https://vidbee.org/favicon.svg",
+      "platform": "Universal"
+    },
+    {
+      "id": 22,
+      "title": "TizenTube",
+      "description": "Parchea YouTube en TV Samsung (Tizen) AdBlock + SponsorBlock + DeArrow",
+      "category": "Streaming",
+      "downloadLink": "https://tizentube.6513006.xyz/",
+      "icon": "https://avatars.githubusercontent.com/u/29177546?s=48&v=4",
+      "platform": "TV"
+    },
+    {
+      "id": 23,
+      "title": "YARRLIST",
+      "description": "Web que reúne y ordena enlaces a páginas y herramientas de descargas y streaming",
+      "category": "Herramientas",
+      "downloadLink": "https://yarrlist.net/",
+      "icon": "https://styles.redditmedia.com/t5_brh96j/styles/communityIcon_752fnxlg347d1.png?width=128&frame=1&auto=webp&s=6e8152a61a07ee06026740b615d55c0f1d4d3f78",
+      "platform": "Universal"
+    },
+    {
+      "id": 24,
+      "title": "DixMax",
+      "description": "App para ver películas, programas de televisión y series",
+      "category": "Streaming",
+      "downloadLink": "https://dixmax.es/",
+      "icon": "https://dixmax.es/wp-content/uploads/2025/12/cropped-dixmax-icon-image-min-180x180.jpeg",
+      "platform": "Android"
+    },
+    {
+      "id": 25,
+      "title": "Youtube-webos",
+      "description": "YouTube app para webOS sin anuncios",
+      "category": "Streaming",
+      "downloadLink": "https://github.com/webosbrew/youtube-webos",
+      "icon": "https://avatars.githubusercontent.com/u/76105412?s=48&v=4",
+      "platform": "TV"
+    },
+    {
+      "id": 26,
+      "title": "TizenTubeCobalt",
+      "description": "YouTube (TizenTube) sin anuncios y más para AndroidTV",
+      "category": "Streaming",
+      "downloadLink": "https://github.com/reisxd/TizenTubeCobalt",
+      "icon": "https://avatars.githubusercontent.com/u/29177546?s=48&v=4",
+      "platform": "TV"
+    },
+    {
+      "id": 27,
+      "title": "Morhpe Manager",
+      "description": "Parchea apps de Android [YouTube].",
+      "category": "Streaming",
+      "downloadLink": "https://github.com/MorpheApp/morphe-manager",
+      "icon": "https://avatars.githubusercontent.com/u/246280111?s=48&v=4",
+      "platform": "Android"
+    }
+  ]
+}
