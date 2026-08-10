@@ -11,8 +11,16 @@
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 20 or higher)
+- [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+)
 - npm or yarn
+
+### Available Scripts
+
+| Command          | Description                                |
+| :--------------- | :----------------------------------------- |
+| `npm run dev`    | Start the development server               |
+| `npm run build`  | Type-check and build for production        |
+| `npm run preview`| Preview the production build locally       |
 
 ## Service Icons
 
