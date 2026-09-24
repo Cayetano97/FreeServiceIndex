@@ -1,4 +1,4 @@
-import { useMemo } from "preact/hooks";
+import { useEffect, useMemo } from "preact/hooks";
 import { memo } from "preact/compat";
 import Header from "./components/Header";
 import CategoryScroll from "./components/CategoryScroll";
@@ -8,114 +8,138 @@ import ServiceGrid from "./components/ServiceGrid";
 import ErrorBoundary from "./components/ErrorBoundary";
 import servicesData from "./db/services.json";
 import { useUrlParam } from "@/lib/utils";
-import { pick, LanguageProvider, useLang } from "@/lib/i18n";
-import { ALL_CATEGORY } from "@/lib/types";
-import type { Service } from "@/lib/types";
+import { filterServices, getCategoryName, getPlatforms, normalizeCategory, normalizePlatform, parseCatalog } from "@/lib/catalog";
+import { formatResultCount, LanguageProvider, useLang } from "@/lib/i18n";
+import { ALL_CATEGORY, ALL_PLATFORM } from "@/lib/types";
 
 const Home = memo(() => {
   const { lang, t } = useLang();
+  const catalog = useMemo(() => parseCatalog(servicesData), []);
   const [searchQuery, setSearchQuery] = useUrlParam("search", "");
-  const [selectedCategory, setSelectedCategory] = useUrlParam(
-    "category",
-    ALL_CATEGORY,
+  const [selectedCategory, setSelectedCategory] = useUrlParam("category", ALL_CATEGORY);
+  const [selectedPlatform, setSelectedPlatform] = useUrlParam("platform", ALL_PLATFORM);
+  const platforms = useMemo(() => getPlatforms(catalog.services), [catalog.services]);
+  const effectiveCategory = useMemo(
+    () => normalizeCategory(selectedCategory, catalog.categories),
+    [catalog.categories, selectedCategory],
   );
-  const [selectedPlatform, setSelectedPlatform] = useUrlParam(
-    "platform",
-    "Universal",
+  const effectivePlatform = useMemo(
+    () => normalizePlatform(selectedPlatform),
+    [selectedPlatform],
   );
 
-  const platforms = useMemo(() => {
-    const set = new Set<string>();
-    servicesData.services.forEach((s) => {
-      if (s.platform) set.add(s.platform);
-    });
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, []);
+  useEffect(() => {
+    if (selectedCategory !== effectiveCategory) setSelectedCategory(effectiveCategory);
+  }, [effectiveCategory, selectedCategory, setSelectedCategory]);
 
-  const effectiveCategory = useMemo(() => {
-    if (selectedCategory === ALL_CATEGORY) return ALL_CATEGORY;
-    return servicesData.categories.some((c) => c.key === selectedCategory)
-      ? selectedCategory
-      : ALL_CATEGORY;
-  }, [selectedCategory]);
+  useEffect(() => {
+    if (selectedPlatform !== effectivePlatform) setSelectedPlatform(effectivePlatform);
+  }, [effectivePlatform, selectedPlatform, setSelectedPlatform]);
 
-  const filteredServices = useMemo<Service[]>(() => {
-    const query = searchQuery.trim().toLowerCase();
+  const filteredServices = useMemo(
+    () =>
+      filterServices(catalog, {
+        query: searchQuery,
+        category: effectiveCategory,
+        platform: effectivePlatform,
+      }),
+    [catalog, effectiveCategory, effectivePlatform, searchQuery],
+  );
 
-    const bySearch: Service[] = query
-      ? servicesData.services.filter((service) => {
-          const title = service.title.toLowerCase();
-          const description = pick(service.description, lang).toLowerCase();
-          const category = servicesData.categories.find(
-            (c) => c.key === service.category,
-          );
-          const categoryName = pick(category?.name, lang).toLowerCase();
-          return (
-            title.includes(query) ||
-            description.includes(query) ||
-            categoryName.includes(query)
-          );
-        })
-      : servicesData.services;
-
-    const byCategory: Service[] =
-      effectiveCategory === ALL_CATEGORY
-        ? bySearch
-        : bySearch.filter((s) => s.category === effectiveCategory);
-
-    const byPlatform: Service[] =
-      selectedPlatform === "Universal"
-        ? byCategory
-        : byCategory.filter((s) => s.platform === selectedPlatform);
-
-    return byPlatform.sort((a, b) => a.title.localeCompare(b.title));
-  }, [effectiveCategory, selectedPlatform, searchQuery, lang]);
+  const hasActiveFilters = Boolean(
+    searchQuery.trim() || effectiveCategory !== ALL_CATEGORY || effectivePlatform !== ALL_PLATFORM,
+  );
+  const categoryName = getCategoryName(catalog.categories, effectiveCategory, lang);
 
   const resetFilters = () => {
     setSearchQuery("");
     setSelectedCategory(ALL_CATEGORY);
-    setSelectedPlatform("Universal");
+    setSelectedPlatform(ALL_PLATFORM);
   };
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        {t("skipLink")}
-      </a>
-      <div className="stack stack--lg">
-        <div className="stack stack--md">
+      <div className="discovery-controls">
+        <SearchInput value={searchQuery} onChange={setSearchQuery} />
+        <div className="filters-layout">
           <CategoryScroll
-            categories={servicesData.categories}
+            categories={catalog.categories}
             selectedCategory={effectiveCategory}
             onSelectCategory={setSelectedCategory}
           />
           <PlatformScroll
             platforms={platforms}
-            selectedPlatform={selectedPlatform}
+            selectedPlatform={effectivePlatform}
             onSelectPlatform={setSelectedPlatform}
           />
-          <SearchInput
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder={t("search.placeholder")}
-          />
         </div>
-        <ServiceGrid
-          services={filteredServices}
-          totalFiltered={filteredServices.length}
-          onReset={resetFilters}
-        />
       </div>
+
+      <section className="results-summary" id="service-results" aria-labelledby="results-title">
+        <div className="results-summary__heading">
+          <h2 id="results-title">{t("results.title")}</h2>
+          <p aria-live="polite" aria-atomic="true">
+            {formatResultCount(filteredServices.length, lang)}
+          </p>
+        </div>
+        {hasActiveFilters && (
+          <div className="results-summary__filters" aria-label={t("results.active")}>
+            <span className="results-summary__label">{t("results.active")}</span>
+            {searchQuery.trim() && (
+              <span className="filter-token">
+                {t("results.search")}: {searchQuery.trim()}
+              </span>
+            )}
+            {effectiveCategory !== ALL_CATEGORY && (
+              <span className="filter-token">
+                {t("results.category")}: {categoryName}
+              </span>
+            )}
+            {effectivePlatform !== ALL_PLATFORM && (
+              <span className="filter-token">
+                {t("results.platform")}: {effectivePlatform}
+              </span>
+            )}
+            <button type="button" className="button button--quiet" onClick={resetFilters}>
+              {t("results.clearAll")}
+            </button>
+          </div>
+        )}
+      </section>
+
+      <ServiceGrid
+        categories={catalog.categories}
+        services={filteredServices}
+        onReset={resetFilters}
+        emptyContext={hasActiveFilters ? t("empty.filtered") : undefined}
+      />
     </>
   );
 });
 
+const SkipLink = () => {
+  const { t } = useLang();
+  return (
+    <a
+      href="#main-content"
+      className="skip-link"
+      onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+      }}
+    >
+      {t("skipLink")}
+    </a>
+  );
+};
+
 const App = () => (
   <LanguageProvider>
     <ErrorBoundary>
+      <SkipLink />
       <div className="app-shell">
         <Header />
-        <main id="main-content" className="container main">
+        <main id="main-content" className="container main" tabIndex={-1}>
           <Home />
         </main>
       </div>

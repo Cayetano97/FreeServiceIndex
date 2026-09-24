@@ -96,7 +96,7 @@
       "id": 5,
       "title": "Stremio",
       "description": {
-        "es": "Plataforma para ver peliculas y series.",
+        "es": "Plataforma para ver películas y series.",
         "en": "Platform for watching movies and TV shows."
       },
       "category": "streaming",
@@ -132,7 +132,7 @@
       "id": 9,
       "title": "Microsoft Activation Scripts (MAS)",
       "description": {
-        "es": "Activa Windows Y Office gratis",
+        "es": "Activa Windows y Office gratis.",
         "en": "Activate Windows and Office for free"
       },
       "category": "tools",
@@ -144,11 +144,11 @@
       "id": 10,
       "title": "Biblioteca Secreta",
       "description": {
-        "es": "Bot de Telegram que te permite descargar libros.",
-        "en": "Telegram bot that lets you download books."
+        "es": "Bot de Telegram que permite descargar libros; los identificadores de los bots cambian con frecuencia.",
+        "en": "Telegram bot that lets you download books; bot handles change frequently."
       },
       "category": "reading",
-      "downloadLink": "http://bibliotecasecreta.nl/",
+      "downloadLink": "https://bibliotecasecreta.nl/",
       "icon": "/icons/10.webp",
       "platform": "Universal"
     },
@@ -156,23 +156,23 @@
       "id": 11,
       "title": "Discografias completas",
       "description": {
-        "es": "Descarga discografías completas de artistas en 320kbps",
-        "en": "Download complete artist discographies in 320kbps"
+        "es": "Descarga discografías completas de artistas en 320 kbps.",
+        "en": "Download complete artist discographies in 320 kbps."
       },
       "category": "music",
-      "downloadLink": "https://www.discografiascompletas.org/",
+      "downloadLink": "https://www.discografias-completas.org/",
       "icon": "/icons/11.webp",
       "platform": "Universal"
     },
     {
       "id": 12,
-      "title": "YouTube Music Desktop App",
+      "title": "Pear Desktop",
       "description": {
-        "es": "Aplicación de escritorio para YouTube Music con bloqueo de anuncios.",
-        "en": "Desktop app for YouTube Music with ad blocking."
+        "es": "Extensión no oficial de un reproductor de música para varias plataformas, con bloqueo de anuncios.",
+        "en": "Unofficial multi-platform music player extension with ad blocking."
       },
       "category": "music",
-      "downloadLink": "https://github.com/th-ch/youtube-music/releases",
+      "downloadLink": "https://github.com/pear-devs/pear-desktop/releases",
       "icon": "/icons/12.webp",
       "platform": "PC"
     },
@@ -192,8 +192,8 @@
       "id": 14,
       "title": "Openlib",
       "description": {
-        "es": "Aplicación para descargar libros desde Anna’s Archive",
-        "en": "App for downloading books from Anna's Archive"
+        "es": "Aplicación para descargar libros desde Anna’s Archive.",
+        "en": "App for downloading books from Anna's Archive."
       },
       "category": "reading",
       "downloadLink": "https://github.com/dstark5/Openlib/releases",
@@ -216,8 +216,8 @@
       "id": 16,
       "title": "LibGen Sci-Hub Rebellibrarian Bot",
       "description": {
-        "es": "Descarga libros/artículos científicos",
-        "en": "Download books and scientific papers"
+        "es": "Descarga libros y artículos científicos.",
+        "en": "Download books and scientific papers."
       },
       "category": "tools",
       "downloadLink": "https://t.me/libgen_scihub_rebellibrarian_bot",
@@ -228,8 +228,8 @@
       "id": 17,
       "title": "nswtl",
       "description": {
-        "es": "Lista de bots de telegram para descargar juegos de cualquier plataforma",
-        "en": "List of Telegram bots to download games for any platform"
+        "es": "Lista de bots de Telegram para descargar juegos de cualquier plataforma.",
+        "en": "List of Telegram bots to download games for any platform."
       },
       "category": "games",
       "downloadLink": "https://nswtl.info/",
@@ -240,8 +240,8 @@
       "id": 18,
       "title": "Cobalt",
       "description": {
-        "es": "Descarga video/audio de cualquier web",
-        "en": "Download video/audio from any website"
+        "es": "Descarga audio y vídeo de sitios web cuyo contenido es de acceso público.",
+        "en": "Downloads publicly accessible audio and video from websites."
       },
       "category": "tools",
       "downloadLink": "https://cobalt.tools/",
@@ -292,7 +292,7 @@
         "en": "Patches YouTube on Samsung TVs (Tizen) with AdBlock + SponsorBlock + DeArrow"
       },
       "category": "streaming",
-      "downloadLink": "https://tizentube.6513006.xyz/",
+      "downloadLink": "https://tizentube.app/",
       "icon": "/icons/22.webp",
       "platform": "TV"
     },
@@ -336,7 +336,7 @@
       "id": 26,
       "title": "TizenTubeCobalt",
       "description": {
-        "es": "YouTube (TizenTube) sin anuncios y más para AndroidTV",
+        "es": "YouTube (TizenTube) sin anuncios y más para Android TV.",
         "en": "Ad-free YouTube (TizenTube) and more for Android TV"
       },
       "category": "streaming",
@@ -348,8 +348,8 @@
       "id": 27,
       "title": "Morphe Manager",
       "description": {
-        "es": "Parchea apps de Android [YouTube].",
-        "en": "Patches Android apps [YouTube]."
+        "es": "Parchea YouTube y otras apps compatibles en Android.",
+        "en": "Patches YouTube and other supported Android apps."
       },
       "category": "streaming",
       "downloadLink": "https://github.com/MorpheApp/morphe-manager",
@@ -360,8 +360,8 @@
       "id": 28,
       "title": "Nuvio",
       "description": {
-        "es": "Media center para películas con biblioteca, progreso y sincronización vía addons [Alternativa a Stremio].",
-        "en": "Media center for movies with library, progress tracking and sync via addons. [Alternative to Stremio]."
+        "es": "Centro multimedia de código abierto para varios dispositivos que utiliza el ecosistema de complementos de Stremio.",
+        "en": "Open-source media center for multiple devices that uses the Stremio addon ecosystem."
       },
       "category": "streaming",
       "downloadLink": "https://nuvio.tv/",

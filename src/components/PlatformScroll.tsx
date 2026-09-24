@@ -1,20 +1,22 @@
-import type { ReactNode } from "preact/compat";
 import { useLang } from "@/lib/i18n";
+import { ALL_PLATFORM, type Platform } from "@/lib/types";
 
 interface PlatformScrollProps {
-  platforms: string[];
+  platforms: Platform[];
   selectedPlatform: string;
   onSelectPlatform: (platform: string) => void;
 }
 
 interface PlatformButtonProps {
   platform: string;
+  label?: string;
   isSelected: boolean;
   onClick: () => void;
 }
 
 const PlatformButton = ({
   platform,
+  label,
   isSelected,
   onClick,
 }: PlatformButtonProps) => (
@@ -24,40 +26,36 @@ const PlatformButton = ({
     aria-pressed={isSelected}
     className={`chip ${isSelected ? "is-active" : ""}`}
   >
-    {platform}
+    {label ?? platform}
   </button>
 );
 
 const PlatformScroll = ({
   platforms,
-  selectedPlatform = "Universal",
+  selectedPlatform,
   onSelectPlatform,
 }: PlatformScrollProps) => {
   const { t } = useLang();
   return (
-    <div className="filter-group">
-      <div className="filter-title">{t("filter.platforms")}</div>
-      <div className="filter-chips" aria-label={t("filter.platforms")}>
+    <fieldset className="filter-group">
+      <legend className="filter-title">{t("filter.platforms")}</legend>
+      <div className="filter-chips">
         <PlatformButton
-          platform="Universal"
-          isSelected={selectedPlatform === "Universal"}
-          onClick={() => onSelectPlatform("Universal")}
+          platform={ALL_PLATFORM}
+          label={t("platform.all")}
+          isSelected={selectedPlatform === ALL_PLATFORM}
+          onClick={() => onSelectPlatform(ALL_PLATFORM)}
         />
-        {platforms.reduce<ReactNode[]>((acc, platform) => {
-          if (platform !== "Universal") {
-            acc.push(
-              <PlatformButton
-                key={platform}
-                platform={platform}
-                isSelected={selectedPlatform === platform}
-                onClick={() => onSelectPlatform(platform)}
-              />,
-            );
-          }
-          return acc;
-        }, [])}
+        {platforms.map((platform) => (
+          <PlatformButton
+            key={platform}
+            platform={platform}
+            isSelected={selectedPlatform === platform}
+            onClick={() => onSelectPlatform(platform)}
+          />
+        ))}
       </div>
-    </div>
+    </fieldset>
   );
 };
 

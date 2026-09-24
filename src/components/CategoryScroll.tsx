@@ -35,9 +35,9 @@ const CategoryScroll = ({
   const { lang, t } = useLang();
 
   return (
-    <div className="filter-group">
-      <div className="filter-title">{t("filter.categories")}</div>
-      <div className="filter-chips" aria-label={t("filter.categories")}>
+    <fieldset className="filter-group">
+      <legend className="filter-title">{t("filter.categories")}</legend>
+      <div className="filter-chips">
         <CategoryButton
           label={t("filter.all")}
           isSelected={selectedCategory === ALL_CATEGORY}
@@ -52,7 +52,7 @@ const CategoryScroll = ({
           />
         ))}
       </div>
-    </div>
+    </fieldset>
   );
 };
 

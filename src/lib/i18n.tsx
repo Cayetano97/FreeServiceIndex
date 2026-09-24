@@ -1,9 +1,9 @@
 import { createContext } from "preact";
 import { useContext, useEffect, useMemo, useState } from "preact/hooks";
-import type { JSX } from "preact";
+import type { ComponentChildren } from "preact";
 import type { LocalizedText } from "./types";
 
-export type Lang = "es" | "en";
+type Lang = "es" | "en";
 
 export const LANGUAGES: { code: Lang; label: string; name: string }[] = [
   { code: "es", label: "ES", name: "Español" },
@@ -12,62 +12,85 @@ export const LANGUAGES: { code: Lang; label: string; name: string }[] = [
 
 const STORAGE_KEY = "fsi-lang";
 
-type Vars = Record<string, string | number>;
+const ES = {
+  "skipLink": "Saltar al contenido",
+  "header.subtitle": "Más en FMHY",
+  "header.subtitleExternal": "Más en FMHY; se abre en una pestaña nueva",
+  "filter.categories": "Categorías",
+  "filter.platforms": "Plataformas",
+  "filter.all": "Todas",
+  "platform.all": "Todas",
+  "search.label": "Buscar servicios",
+  "search.placeholder": "Nombre, categoría o plataforma",
+  "search.clear": "Limpiar búsqueda",
+  "results.title": "Resultados",
+  "results.search": "Búsqueda",
+  "results.category": "Categoría",
+  "results.platform": "Plataforma",
+  "results.active": "Filtros activos",
+  "results.clearAll": "Limpiar todo",
+  "empty.title": "No se encontraron servicios",
+  "empty.text": "Prueba con otros términos de búsqueda.",
+  "empty.filtered": "Ningún servicio coincide con la búsqueda y los filtros activos.",
+  "empty.reset": "Restablecer filtros",
+  "lang.label": "Seleccionar idioma",
+  "card.opensNewTab": "Se abre en una pestaña nueva",
+  "error.title": "No pudimos mostrar el catálogo",
+  "error.text": "El contenido no se pudo preparar. Inténtalo de nuevo o recarga la página.",
+  "error.retry": "Intentar de nuevo",
+  "error.reload": "Recargar página",
+} as const;
 
-const DICTS: Record<Lang, Record<string, string>> = {
-  es: {
-    "skipLink": "Saltar al contenido",
-    "header.subtitle": "Más en FMHY",
-    "filter.categories": "Categorías",
-    "filter.platforms": "Plataformas",
-"filter.all": "Todos",
-    "search.placeholder": "Buscar servicios...",
-    "search.clear": "Limpiar búsqueda",
-    "results.count": "{count} servicios encontrados",
-    "empty.title": "No se encontraron servicios",
-    "empty.text": "Prueba con otros filtros o términos de búsqueda.",
-    "empty.reset": "Limpiar filtros",
-    "lang.label": "Seleccionar idioma",
-    "lang.es": "Español",
-    "lang.en": "English",
-    "card.externalLink": "Abrir {title} en una pestaña nueva",
-  },
-  en: {
-    "skipLink": "Skip to content",
-    "header.subtitle": "More on FMHY",
-    "filter.categories": "Categories",
-    "filter.platforms": "Platforms",
-"filter.all": "All",
-    "search.placeholder": "Search services...",
-    "search.clear": "Clear search",
-    "results.count": "{count} services found",
-    "empty.title": "No services found",
-    "empty.text": "Try adjusting your filters or search terms.",
-    "empty.reset": "Clear filters",
-    "lang.label": "Select language",
-    "lang.es": "Spanish",
-    "lang.en": "English",
-    "card.externalLink": "Open {title} in a new tab",
-  },
+type TranslationKey = keyof typeof ES;
+type Dictionary = Record<TranslationKey, string>;
+
+const EN: Dictionary = {
+  "skipLink": "Skip to content",
+  "header.subtitle": "More on FMHY",
+  "header.subtitleExternal": "More on FMHY; opens in a new tab",
+  "filter.categories": "Categories",
+  "filter.platforms": "Platforms",
+  "filter.all": "All",
+  "platform.all": "All",
+  "search.label": "Search services",
+  "search.placeholder": "Name, category, or platform",
+  "search.clear": "Clear search",
+  "results.title": "Results",
+  "results.search": "Search",
+  "results.category": "Category",
+  "results.platform": "Platform",
+  "results.active": "Active filters",
+  "results.clearAll": "Clear all",
+  "empty.title": "No services found",
+  "empty.text": "Try a different search term.",
+  "empty.filtered": "No services match the active search and filters.",
+  "empty.reset": "Reset filters",
+  "lang.label": "Select language",
+  "card.opensNewTab": "Opens in a new tab",
+
+  "error.title": "The catalog could not be displayed",
+  "error.text": "The content could not be prepared. Try again or reload the page.",
+  "error.retry": "Try again",
+  "error.reload": "Reload page",
 };
 
-export function translate(dict: Record<string, string>, key: string, vars?: Vars): string {
-  let str = dict[key] ?? key;
-  if (vars) {
-    for (const [k, v] of Object.entries(vars)) {
-      str = str.replace(`{${k}}`, String(v));
-    }
-  }
-  return str;
+const DICTIONARIES: Record<Lang, Dictionary> = { es: ES, en: EN };
+
+function translate(dict: Dictionary, key: TranslationKey): string {
+  return dict[key];
 }
 
-export function detectLanguage(): Lang {
+function readStoredLanguage(): string | null {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "es" || stored === "en") return stored;
+    return localStorage.getItem(STORAGE_KEY);
   } catch {
-    /* persistence unavailable */
+    return null;
   }
+}
+
+function detectLanguage(): Lang {
+  const stored = readStoredLanguage();
+  if (stored === "es" || stored === "en") return stored;
   const browser = navigator.languages?.[0] ?? navigator.language ?? "en";
   return browser.toLowerCase().startsWith("es") ? "es" : "en";
 }
@@ -76,29 +99,38 @@ function persistLanguage(lang: Lang) {
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch {
-    /* persistence unavailable */
+    return;
   }
 }
 
 export function pick(text: LocalizedText | undefined, lang: Lang): string {
-  if (!text) return "";
-  return text[lang] ?? text.en ?? text.es ?? "";
+  return text ? text[lang] : "";
+}
+
+export function formatResultCount(count: number, lang: Lang): string {
+  const formatted = new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-GB").format(count);
+  if (lang === "es") return `${formatted} ${count === 1 ? "servicio" : "servicios"}`;
+  return `${formatted} ${count === 1 ? "service" : "services"}`;
 }
 
 interface LangContextValue {
   lang: Lang;
   setLang: (lang: Lang) => void;
-  t: (key: string, vars?: Vars) => string;
+  t: (key: TranslationKey) => string;
 }
 
 const LangContext = createContext<LangContextValue>({
   lang: "en",
   setLang: () => {},
-  t: (key) => key,
+  t: (key) => EN[key],
 });
 
-export function LanguageProvider({ children }: { children: JSX.Element }) {
-  const [lang, setLang] = useState<Lang>(detectLanguage);
+export function LanguageProvider({ children }: { children: ComponentChildren }) {
+  const [lang, setLang] = useState<Lang>(() => {
+    const initialLanguage = detectLanguage();
+    document.documentElement.lang = initialLanguage;
+    return initialLanguage;
+  });
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -109,7 +141,7 @@ export function LanguageProvider({ children }: { children: JSX.Element }) {
     () => ({
       lang,
       setLang,
-      t: (key, vars) => translate(DICTS[lang], key, vars),
+      t: (key) => translate(DICTIONARIES[lang], key),
     }),
     [lang],
   );

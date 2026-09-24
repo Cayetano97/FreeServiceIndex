@@ -1,21 +1,24 @@
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-
 import { memo } from "preact/compat";
+import { useState } from "preact/hooks";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ExternalLinkIcon } from "@hugeicons/core-free-icons";
-import { useLang } from "@/lib/i18n";
+import ExternalLinkIcon from "@hugeicons/core-free-icons/ExternalLinkIcon";
+import { pick, useLang } from "@/lib/i18n";
+import type { LocalizedText } from "@/lib/types";
 
 interface ServiceCardProps {
+  id: number;
   title: string;
-  description: string;
+  description: LocalizedText;
   categoryName: string;
   icon: string;
   downloadLink: string;
-  platform?: string;
+  platform: string;
 }
 
 const ServiceCard = memo(function ServiceCard({
+  id,
   title,
   description,
   categoryName,
@@ -23,29 +26,43 @@ const ServiceCard = memo(function ServiceCard({
   downloadLink,
   platform,
 }: ServiceCardProps) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const [imageFailed, setImageFailed] = useState(false);
+  const titleId = `service-${id}-title`;
+  const descriptionId = `service-${id}-description`;
+  const badgesId = `service-${id}-badges`;
+  const newTabId = `service-${id}-new-tab`;
+  const describedBy = [descriptionId, badgesId]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <a
       href={downloadLink}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={t("card.externalLink", { title })}
+      aria-labelledby={`${titleId} ${newTabId}`}
+      aria-describedby={describedBy}
       className="service-card-link"
     >
       <Card className="service-card">
         <CardHeader className="service-card__header">
           <div className="service-card__top">
-            <div className="service-card__icon">
-              <img
-                src={icon}
-                alt=""
-                aria-hidden="true"
-                className="service-card__icon-img"
-                loading="lazy"
-                decoding="async"
-                width="64"
-                height="64"
-              />
+            <div className="service-card__icon" aria-hidden="true">
+              {imageFailed ? (
+                <span className="service-card__fallback">{title.charAt(0).toUpperCase()}</span>
+              ) : (
+                <img
+                  src={icon}
+                  alt=""
+                  className="service-card__icon-img"
+                  loading="lazy"
+                  decoding="async"
+                  width="64"
+                  height="64"
+                  onError={() => setImageFailed(true)}
+                />
+              )}
             </div>
             <HugeiconsIcon
               icon={ExternalLinkIcon}
@@ -54,18 +71,24 @@ const ServiceCard = memo(function ServiceCard({
               aria-hidden="true"
             />
           </div>
-
+          <span id={newTabId} className="sr-only">
+            {t("card.opensNewTab")}
+          </span>
           <div className="service-card__meta">
-            <h2 className="service-card__title">{title}</h2>
-            <div className="service-card__badges">
+            <h2 id={titleId} className="service-card__title">
+              {title}
+            </h2>
+            <div id={badgesId} className="service-card__badges">
               <Badge variant="secondary">{categoryName}</Badge>
-              {platform && <Badge variant="outline">{platform}</Badge>}
+              <Badge variant="outline">{platform}</Badge>
             </div>
           </div>
         </CardHeader>
 
         <CardContent>
-          <p className="service-card__description">{description}</p>
+          <p id={descriptionId} className="service-card__description">
+            {pick(description, lang)}
+          </p>
         </CardContent>
       </Card>
     </a>

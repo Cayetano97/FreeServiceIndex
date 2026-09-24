@@ -11,16 +11,23 @@
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+)
-- npm or yarn
+- [Node.js](https://nodejs.org/) `22.13.x`, `24.x`, or `26+`
+- npm `11.19.1` or compatible
+
+Current toolchain: Vite `8.3.1`, Preact `10.29.8`, TypeScript `6.0.3`, and Vitest `5.0.1`.
 
 ### Available Scripts
 
-| Command          | Description                                |
-| :--------------- | :----------------------------------------- |
-| `npm run dev`    | Start the development server               |
-| `npm run build`  | Type-check and build for production        |
-| `npm run preview`| Preview the production build locally       |
+| Command              | Description                              |
+| :------------------- | :--------------------------------------- |
+| `npm run dev`        | Start the local development server       |
+| `npm run dev:host`   | Start Vite with network access           |
+| `npm run lint`       | Run ESLint                              |
+| `npm test`           | Run the unit tests once                 |
+| `npm run test:watch` | Run tests in watch mode                 |
+| `npm run build`      | Type-check and build for production      |
+| `npm run preview`    | Preview the production build locally     |
+| `npm run check`      | Run lint, tests, and the production build |
 
 ## Service Icons
 
@@ -31,8 +38,9 @@ Icons are committed to the repository and served locally — no requests are mad
 | Property        | Specification                                             |
 | :-------------- | :-------------------------------------------------------- |
 | Format          | WebP (`*.webp`)                                           |
-| Max dimension   | 64 × 64 px (fit inside, no upscaling)                     |
-| Max file size   | ≈ 4 KB (guide; keep under ~10 KB)                         |
+| Canvas          | Square; 64 × 64 px recommended                            |
+| Content         | Fit inside the canvas without cropping                    |
+| Max file size   | Prefer under 10 KB                                        |
 | Location        | `public/icons/<serviceId>.webp`                           |
 | Reference       | `icon` field in `src/db/services.json`                    |
 | Transparency    | Preserved (icons render on the dark card background)      |
@@ -45,7 +53,8 @@ Contributions are welcome! If you know of any missing service or want to improve
 
 When adding a service:
 
-1. Add the entry to `src/db/services.json` with its original-language `title` and a bilingual `description`.
+1. Add the entry to `src/db/services.json` with its original-language `title`, bilingual `description`, valid `category` and `platform`, and canonical HTTPS `downloadLink`.
 2. Add its icon to `public/icons/<serviceId>.webp` per the specifications above.
+3. Run `npm run check` before opening the pull request.
 
 As always developed with ❤️

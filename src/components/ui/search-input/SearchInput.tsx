@@ -1,64 +1,86 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Search01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
 import { memo, type ChangeEvent, type KeyboardEvent } from "preact/compat";
-import { useCallback } from "preact/hooks";
+import { useCallback, useRef } from "preact/hooks";
+import { useLang } from "@/lib/i18n";
 
 interface SearchInputProps {
   value: string;
   onChange: (value: string) => void;
-  placeholder?: string;
-  className?: string;
 }
 
 const SearchInput = memo(function SearchInput({
   value,
   onChange,
-  placeholder = "Buscar servicios...",
-  className = "",
 }: SearchInputProps) {
+  const { t } = useLang();
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const handleInputChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      onChange((e.target as HTMLInputElement).value);
+    (event: ChangeEvent<HTMLInputElement>) => {
+      onChange(event.currentTarget.value);
     },
     [onChange],
   );
 
-  const handleClear = useCallback(() => {
+  const clearAndFocus = useCallback(() => {
     onChange("");
+    requestAnimationFrame(() => inputRef.current?.focus());
   }, [onChange]);
 
   const handleKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Escape" && value) {
-        onChange("");
+    (event: KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === "Escape" && value) {
+        event.preventDefault();
+        clearAndFocus();
       }
     },
-    [value, onChange],
+    [clearAndFocus, value],
   );
 
   return (
-    <div className="filter-group">
-      <div className={`search-input ${className}`}>
-        <HugeiconsIcon icon={Search01Icon} size={18} className="search-input__icon" aria-hidden="true" />
+    <div className="search-control">
+      <label className="search-control__label" htmlFor="service-search">
+        {t("search.label")}
+      </label>
+      <div className="search-input">
+        <HugeiconsIcon
+          icon={Search01Icon}
+          size={18}
+          className="search-input__icon"
+          aria-hidden="true"
+        />
         <input
-          type="text"
+          ref={inputRef}
+          id="service-search"
+          type="search"
           className="search-input__field"
-          placeholder={placeholder}
+          placeholder={t("search.placeholder")}
           value={value}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          aria-label={placeholder}
+          aria-label={t("search.label")}
+          aria-controls="service-results"
+          autoComplete="off"
+          enterKeyHint="search"
+          spellcheck={false}
         />
-        {value && (
-          <button
-            type="button"
-            className="search-input__clear"
-            onClick={handleClear}
-            aria-label="Limpiar búsqueda"
-          >
-            <HugeiconsIcon icon={Cancel01Icon} size={16} className="search-input__clear-icon" aria-hidden="true" />
-          </button>
-        )}
+        <button
+          type="button"
+          className="search-input__clear"
+          onClick={clearAndFocus}
+          aria-label={t("search.clear")}
+          disabled={!value}
+          tabIndex={value ? 0 : -1}
+        >
+          <HugeiconsIcon
+            icon={Cancel01Icon}
+            size={16}
+            className="search-input__clear-icon"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </div>
   );

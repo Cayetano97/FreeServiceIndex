@@ -1,47 +1,78 @@
-import { Component, type ReactNode, type ErrorInfo } from "preact/compat";
+import { Component } from "preact/compat";
+import type { ComponentChildren } from "preact";
+import { useLang } from "@/lib/i18n";
+
+interface BoundaryCopy {
+  title: string;
+  text: string;
+  retry: string;
+  reload: string;
+}
 
 interface Props {
-  children: ReactNode;
+  children: ComponentChildren;
+  copy: BoundaryCopy;
 }
 
 interface State {
   hasError: boolean;
 }
 
-class ErrorBoundary extends Component<Props, State> {
+class CatalogErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 
   static getDerivedStateFromError(): State {
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("ErrorBoundary caught:", error, info);
+  componentDidCatch(error: Error, info: unknown) {
+    console.error("Catalog rendering failed", error, info);
   }
 
   render() {
-    if (this.state.hasError) {
-      return (
-        <div className="app-shell">
-          <main className="container main" style={{ textAlign: "center", paddingTop: "4rem" }}>
-            <h2>Algo salió mal</h2>
-            <p style={{ color: "var(--muted-foreground)" }}>
-              Recarga la página e inténtalo de nuevo.
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              className="chip is-active"
-              style={{ marginTop: "1rem" }}
-            >
-              Recargar
-            </button>
-          </main>
-        </div>
-      );
-    }
+    if (!this.state.hasError) return this.props.children;
 
-    return this.props.children;
+    return (
+      <div className="app-shell">
+        <main className="container main">
+          <section className="error-state" role="alert">
+            <h1>{this.props.copy.title}</h1>
+            <p>{this.props.copy.text}</p>
+            <div className="error-state__actions">
+              <button
+                type="button"
+                className="button button--primary"
+                onClick={() => this.setState({ hasError: false })}
+              >
+                {this.props.copy.retry}
+              </button>
+              <button
+                type="button"
+                className="button button--quiet"
+                onClick={() => window.location.reload()}
+              >
+                {this.props.copy.reload}
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    );
   }
 }
 
-export default ErrorBoundary;
+export default function ErrorBoundary({ children }: { children: ComponentChildren }) {
+  const { t } = useLang();
+  return (
+    <CatalogErrorBoundary
+      copy={{
+        title: t("error.title"),
+        text: t("error.text"),
+        retry: t("error.retry"),
+        reload: t("error.reload"),
+      }}
+    >
+      {children}
+    </CatalogErrorBoundary>
+  );
+}
